@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or 'دكّاني — كاشير' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=6">
+  <script defer src="{{ url_for('static', filename='lucide.min.js') }}?v=2"></script>
+  <script defer src="{{ url_for('static', filename='icons.js') }}?v=2"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><i data-lucide="store"></i> دكّاني</div>
+    <a class="{{ 'is-active' if request.path == '/' else '' }}" href="/"><i data-lucide="house"></i> الرئيسية</a>
+    <a class="{{ 'is-active' if request.path.startswith('/products') else '' }}" href="/products"><i data-lucide="package"></i> المواد والأسعار</a>
+    <a class="{{ 'is-active' if request.path.startswith('/debts') else '' }}" href="/debts"><i data-lucide="wallet"></i> الديون</a>
+    <a class="{{ 'is-active' if request.path == '/activity' else '' }}" href="/activity"><i data-lucide="history"></i> من غيّر الأسعار؟</a>
+    <a class="{{ 'is-active' if request.path == '/report' else '' }}" href="/report"><i data-lucide="chart-no-axes-column-increasing"></i> طباعة تقرير</a>
+  </aside>
+  <main>
+    <header><b>نظام الكاشير</b><span><i data-lucide="hard-drive"></i> يعمل محلياً على هذا الجهاز</span></header>
+    {% with messages=get_flashed_messages() %}{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <nav class="mobile-nav" aria-label="التنقل الرئيسي">
+    <a class="{{ 'is-active' if request.path.startswith('/debts') else '' }}" href="/debts"><i data-lucide="wallet"></i><span>الديون</span></a>
+    <a class="{{ 'is-active' if request.path.startswith('/products') else '' }}" href="/products"><i data-lucide="package"></i><span>المواد</span></a>
+    <a class="mobile-home {{ 'is-active' if request.path == '/' else '' }}" href="/"><i data-lucide="house"></i><span>الرئيسية</span></a>
+    <a class="{{ 'is-active' if request.path == '/activity' else '' }}" href="/activity"><i data-lucide="history"></i><span>التغييرات</span></a>
+    <a class="{{ 'is-active' if request.path == '/report' else '' }}" href="/report"><i data-lucide="chart-no-axes-column-increasing"></i><span>التقرير</span></a>
+  </nav>
+</body>
+</html>
